@@ -1,0 +1,59 @@
+.wedding-title {
+  --names-reveal: 0%;
+  --date-opacity: 0;
+  --date-offset: 10px;
+
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + clamp(1.25rem, 5vh, 3.5rem));
+  left: 50%;
+  z-index: 3;
+  width: min(94vw, 72rem);
+  color: #fff1df;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.wedding-title__names {
+  margin: 0;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(2.25rem, 9.4vw, 5.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+  text-shadow:
+    0 0 12px rgb(255 239 218 / 65%),
+    0 0 34px rgb(255 224 192 / 45%),
+    0 2px 24px rgb(16 3 5 / 85%);
+}
+
+.wedding-title__handwriting {
+  display: inline-block;
+  white-space: nowrap;
+  clip-path: inset(-0.12em calc(100% - var(--names-reveal)) -0.12em 0);
+  will-change: clip-path;
+}
+
+.wedding-title__handwriting > span {
+  font-family: Georgia, serif;
+  font-size: 0.56em;
+  font-style: italic;
+  opacity: 0.88;
+}
+
+.wedding-title__date {
+  margin: 0.35em 0 0;
+  color: #fff1df;
+  font-family: Georgia, serif;
+  font-size: clamp(0.75rem, 2.4vw, 1.05rem);
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-shadow: 0 1px 14px rgb(16 3 5 / 90%);
+  opacity: var(--date-opacity);
+  transform: translateY(var(--date-offset));
+}
+
+@media (max-width: 380px) {
+  .wedding-title__names {
+    font-size: clamp(2rem, 10vw, 2.4rem);
+  }
+}

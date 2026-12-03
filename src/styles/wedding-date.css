@@ -1,0 +1,290 @@
+.wedding-date {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(5rem, 11vh, 8rem) clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  background: #190509;
+  color: #fff1df;
+  text-align: center;
+}
+
+.wedding-date::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(148 87 69 / 22%), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgb(201 171 114 / 9%), transparent 55%);
+  content: '';
+}
+
+.wedding-date__content {
+  width: min(100%, 68rem);
+}
+
+.wedding-date__eyebrow,
+.wedding-date__heading,
+.wedding-date__ornament,
+.wedding-date__calendar,
+.wedding-date__countdown,
+.wedding-date__pending {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(1.25rem);
+  transition:
+    opacity 850ms ease,
+    filter 850ms ease,
+    transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wedding-date.is-visible .wedding-date__eyebrow,
+.wedding-date.is-visible .wedding-date__heading,
+.wedding-date.is-visible .wedding-date__ornament,
+.wedding-date.is-visible .wedding-date__calendar,
+.wedding-date.is-visible .wedding-date__countdown,
+.wedding-date.is-visible .wedding-date__pending {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.wedding-date.is-visible .wedding-date__heading {
+  transition-delay: 100ms;
+}
+
+.wedding-date.is-visible .wedding-date__ornament {
+  transition-delay: 180ms;
+}
+
+.wedding-date.is-visible .wedding-date__calendar,
+.wedding-date.is-visible .wedding-date__pending {
+  transition-delay: 280ms;
+}
+
+.wedding-date.is-visible .wedding-date__countdown {
+  transition-delay: 440ms;
+}
+
+.wedding-date__eyebrow {
+  margin: 0 0 0.65rem;
+  color: #d8c6a1;
+  font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.wedding-date__heading {
+  margin: 0;
+  color: #fff3e3;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  text-shadow: 0 0 30px rgb(255 235 207 / 28%);
+}
+
+.wedding-date__ornament {
+  display: block;
+  width: min(15rem, 65vw);
+  height: auto;
+  margin: 1.6rem auto 2rem;
+  fill: none;
+  stroke: #c9ab72;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wedding-date__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  text-align: left;
+}
+
+.wedding-date__calendar {
+  width: min(100%, 28rem);
+  justify-self: center;
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  border: 1px solid rgb(201 171 114 / 35%);
+  border-radius: 0.4rem;
+  background: rgb(255 241 223 / 3%);
+  box-shadow:
+    inset 0 0 54px rgb(255 235 207 / 5%),
+    0 0 38px rgb(201 171 114 / 7%);
+}
+
+.wedding-date__calendar-heading {
+  margin-bottom: 1.35rem;
+  text-align: center;
+}
+
+.wedding-date__calendar-kicker {
+  color: #d8c6a1;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.wedding-date__calendar-heading h3 {
+  margin: 0.45rem 0 0;
+  color: #fff1df;
+  font-family: Georgia, serif;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  font-weight: 400;
+  text-transform: capitalize;
+}
+
+.wedding-date__calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.wedding-date__calendar-table th {
+  height: 2rem;
+  color: #bcae93;
+  font-size: 0.68rem;
+  font-weight: 400;
+}
+
+.wedding-date__calendar-table td {
+  height: clamp(2.5rem, 6vw, 3.15rem);
+  color: rgb(255 241 223 / 82%);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.wedding-date__day {
+  position: relative;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: auto;
+  place-items: center;
+}
+
+.wedding-date__day-number {
+  position: relative;
+  z-index: 1;
+}
+
+.wedding-date__heart {
+  position: absolute;
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: visible;
+  fill: #d6b66f;
+  filter: drop-shadow(0 0 9px rgb(230 198 127 / 38%));
+  transform: scale(1.04);
+}
+
+.wedding-date__calendar-table td.is-wedding-day {
+  color: #30130c;
+  font-weight: 700;
+}
+
+.wedding-date__countdown {
+  text-align: center;
+}
+
+.wedding-date__countdown-label {
+  margin: 0 0 1.5rem;
+  color: #d8c6a1;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.wedding-date__countdown-units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.45rem, 2vw, 1.25rem);
+}
+
+.wedding-date__countdown-unit {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+}
+
+.wedding-date__countdown-value {
+  color: #fff3e3;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 0 22px rgb(255 235 207 / 28%);
+}
+
+.wedding-date__countdown-name {
+  color: #cbbd9f;
+  font-size: clamp(0.58rem, 1.35vw, 0.72rem);
+  letter-spacing: 0.08em;
+}
+
+.wedding-date__pending {
+  display: grid;
+  min-height: 12rem;
+  justify-items: center;
+  align-content: center;
+  gap: 1.1rem;
+  color: #e2d4b8;
+}
+
+.wedding-date__pending-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  fill: none;
+  stroke: #c9ab72;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 12px rgb(201 171 114 / 26%));
+}
+
+.wedding-date__pending p {
+  margin: 0;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+@media (max-width: 760px) {
+  .wedding-date__details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .wedding-date__calendar {
+    width: min(100%, 26rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .wedding-date__countdown-units {
+    gap: 0.3rem;
+  }
+
+  .wedding-date__countdown-value {
+    font-size: 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-date__eyebrow,
+  .wedding-date__heading,
+  .wedding-date__ornament,
+  .wedding-date__calendar,
+  .wedding-date__countdown,
+  .wedding-date__pending {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

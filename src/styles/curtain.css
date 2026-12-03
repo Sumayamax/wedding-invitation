@@ -1,0 +1,115 @@
+.curtain-intro {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #100305;
+}
+
+.curtain-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #190509;
+  pointer-events: none;
+}
+
+.curtain-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.curtain-button {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  border: none;
+  background: transparent;
+  color: #fff4df;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 3vw, 26px);
+  white-space: nowrap;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 8px 14px;
+}
+
+.curtain-button:focus-visible {
+  outline: 2px solid #fff4df;
+  outline-offset: 4px;
+}
+
+.playback-error {
+  position: absolute;
+  right: 16px;
+  bottom: 10%;
+  left: 16px;
+  z-index: 4;
+  color: #fff4df;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 1px 4px #100305;
+}
+
+.scroll-prompt {
+  position: absolute;
+  bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: #fff1df;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 12px #190509;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.scroll-prompt__text {
+  animation: scroll-prompt-glow 2.8s ease-in-out infinite;
+}
+
+.scroll-prompt__arrow {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-right: 1px solid #d5bd8b;
+  border-bottom: 1px solid #d5bd8b;
+  transform: rotate(45deg);
+  animation: scroll-prompt-drift 2.2s ease-in-out infinite;
+}
+
+@keyframes scroll-prompt-glow {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes scroll-prompt-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-prompt__text,
+  .scroll-prompt__arrow {
+    animation: none;
+  }
+
+  .sparkle-canvas.is-video-ended {
+    opacity: 0;
+  }
+}

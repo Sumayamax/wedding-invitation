@@ -1,0 +1,205 @@
+.wedding-dress-code {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(5rem, 11vh, 8rem) clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  background: #190509;
+  color: #fff1df;
+  text-align: center;
+}
+
+.wedding-dress-code::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(148 87 69 / 18%), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgb(201 171 114 / 8%), transparent 55%);
+  content: '';
+}
+
+.wedding-dress-code__content {
+  width: min(100%, 58rem);
+}
+
+.wedding-dress-code__eyebrow,
+.wedding-dress-code__heading,
+.wedding-dress-code__intro,
+.wedding-dress-code__recommendation,
+.wedding-dress-code__swatch {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(1.25rem);
+  transition:
+    opacity 850ms ease,
+    filter 850ms ease,
+    transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wedding-dress-code.is-visible .wedding-dress-code__eyebrow,
+.wedding-dress-code.is-visible .wedding-dress-code__heading,
+.wedding-dress-code.is-visible .wedding-dress-code__intro,
+.wedding-dress-code.is-visible .wedding-dress-code__recommendation,
+.wedding-dress-code.is-visible .wedding-dress-code__swatch {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.wedding-dress-code.is-visible .wedding-dress-code__heading {
+  transition-delay: 100ms;
+}
+
+.wedding-dress-code.is-visible .wedding-dress-code__intro {
+  transition-delay: 220ms;
+}
+
+.wedding-dress-code__eyebrow {
+  margin: 0 0 0.65rem;
+  color: #d8c6a1;
+  font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.wedding-dress-code__heading {
+  margin: 0;
+  color: #fff3e3;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(3.5rem, 9vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  text-shadow: 0 0 30px rgb(255 235 207 / 28%);
+}
+
+.wedding-dress-code__intro {
+  margin: 1rem 0 0;
+  color: #e0c58d;
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.wedding-dress-code__palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+  gap: clamp(1rem, 4vw, 2.5rem);
+  width: min(100%, 52rem);
+  margin: clamp(2.5rem, 6vh, 4rem) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wedding-dress-code__swatch {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  transition-delay: var(--reveal-delay);
+}
+
+.wedding-dress-code__ribbon {
+  position: relative;
+  display: block;
+  width: clamp(4.5rem, 10vw, 6.25rem);
+  height: clamp(10rem, 26vw, 14rem);
+  overflow: hidden;
+  clip-path: polygon(7% 0, 93% 0, 100% 84%, 73% 100%, 50% 91%, 27% 100%, 0 84%);
+  background-color: var(--swatch-color);
+  background-image:
+    linear-gradient(
+      108deg,
+      rgb(255 255 255 / 54%) 0%,
+      rgb(255 255 255 / 8%) 17%,
+      rgb(0 0 0 / 19%) 31%,
+      transparent 47%,
+      rgb(255 255 255 / 24%) 64%,
+      rgb(0 0 0 / 12%) 79%,
+      rgb(255 255 255 / 18%) 100%
+    ),
+    linear-gradient(78deg, transparent 38%, rgb(255 255 255 / 16%) 50%, transparent 65%);
+  filter: drop-shadow(0 12px 12px rgb(0 0 0 / 28%));
+  transform: rotate(-2deg);
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wedding-dress-code__ribbon::before,
+.wedding-dress-code__ribbon::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.wedding-dress-code__ribbon::before {
+  background: linear-gradient(
+    90deg,
+    transparent 34%,
+    rgb(255 255 255 / 17%) 47%,
+    rgb(0 0 0 / 12%) 53%,
+    transparent 68%
+  );
+  transform: skewY(-5deg) scale(1.08);
+}
+
+.wedding-dress-code__ribbon::after {
+  background: linear-gradient(
+    175deg,
+    rgb(255 255 255 / 20%),
+    transparent 15%,
+    transparent 79%,
+    rgb(0 0 0 / 16%)
+  );
+}
+
+.wedding-dress-code__swatch:hover .wedding-dress-code__ribbon {
+  transform: translateY(-0.4rem) rotate(1deg);
+}
+
+.wedding-dress-code__swatch-name {
+  color: #f0dfbd;
+  font-family: Georgia, serif;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  letter-spacing: 0.06em;
+}
+
+.wedding-dress-code__recommendation {
+  max-width: 42rem;
+  margin: clamp(2rem, 5vh, 3rem) auto 0;
+  color: rgb(255 241 223 / 76%);
+  font-size: clamp(0.92rem, 2vw, 1.05rem);
+  line-height: 1.8;
+}
+
+@media (max-width: 520px) {
+  .wedding-dress-code__palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 0.75rem;
+    max-width: 24rem;
+  }
+
+  .wedding-dress-code__ribbon {
+    width: clamp(4rem, 18vw, 5.25rem);
+    height: clamp(9rem, 42vw, 11rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-dress-code__eyebrow,
+  .wedding-dress-code__heading,
+  .wedding-dress-code__intro,
+  .wedding-dress-code__recommendation,
+  .wedding-dress-code__swatch {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .wedding-dress-code__ribbon {
+    transition: none;
+  }
+}

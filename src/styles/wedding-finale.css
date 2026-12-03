@@ -1,0 +1,137 @@
+.wedding-finale {
+  position: relative;
+  display: grid;
+  min-height: 78vh;
+  min-height: 78svh;
+  padding: clamp(5rem, 12vh, 8rem) clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  background: #190509;
+  color: #fff1df;
+  text-align: center;
+}
+
+.wedding-finale::before {
+  position: absolute;
+  z-index: -1;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(183 130 82 / 34%), transparent 42%),
+    radial-gradient(ellipse at 50% 58%, rgb(105 42 39 / 38%), transparent 65%);
+  content: '';
+  opacity: 0.95;
+  transform: scale(1.05);
+  animation: wedding-finale-light 14s ease-out 500ms forwards;
+}
+
+.wedding-finale__content {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 48rem);
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(1.25rem);
+  transition:
+    opacity 1.2s ease,
+    filter 1.2s ease,
+    transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wedding-finale.is-visible .wedding-finale__content {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.wedding-finale__eyebrow {
+  margin: 0 0 0.75rem;
+  color: #d8c6a1;
+  font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.wedding-finale__heading {
+  margin: 0;
+  color: #fff3e3;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(3.4rem, 10vw, 6.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  text-shadow: 0 0 32px rgb(255 227 194 / 30%);
+}
+
+.wedding-finale__ornament {
+  display: block;
+  width: min(17.5rem, 72vw);
+  height: auto;
+  margin: clamp(1.4rem, 4vh, 2rem) auto;
+  fill: none;
+  stroke: #c9ab72;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wedding-finale__names {
+  margin: 0;
+  color: #e4ce9d;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.25;
+}
+
+.wedding-finale__names span {
+  display: inline-block;
+  padding: 0 0.22em;
+  color: #c9ab72;
+  font-family: Georgia, serif;
+  font-size: 0.55em;
+  vertical-align: 0.15em;
+}
+
+.wedding-finale__message {
+  margin: 1.6rem 0 0;
+  color: rgb(255 241 223 / 88%);
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  line-height: 1.7;
+}
+
+@keyframes wedding-finale-light {
+  from {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+
+  to {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .wedding-finale {
+    min-height: 70vh;
+    min-height: 70svh;
+  }
+
+  .wedding-finale__message {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-finale::before {
+    opacity: 0.42;
+    transform: none;
+    animation: none;
+  }
+
+  .wedding-finale__content {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

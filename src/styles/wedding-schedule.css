@@ -1,0 +1,250 @@
+.wedding-schedule {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(5rem, 11vh, 8rem) clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  background: #190509;
+  color: #fff1df;
+  text-align: center;
+}
+
+.wedding-schedule::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(148 87 69 / 20%), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgb(201 171 114 / 8%), transparent 55%);
+  content: '';
+}
+
+.wedding-schedule__content {
+  width: min(100%, 56rem);
+}
+
+.wedding-schedule__eyebrow,
+.wedding-schedule__heading,
+.wedding-schedule__pending {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(1.25rem);
+  transition:
+    opacity 850ms ease,
+    filter 850ms ease,
+    transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wedding-schedule.is-visible .wedding-schedule__eyebrow,
+.wedding-schedule.is-visible .wedding-schedule__heading,
+.wedding-schedule.is-visible .wedding-schedule__pending {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.wedding-schedule.is-visible .wedding-schedule__heading {
+  transition-delay: 100ms;
+}
+
+.wedding-schedule.is-visible .wedding-schedule__pending {
+  transition-delay: 280ms;
+}
+
+.wedding-schedule__eyebrow {
+  margin: 0 0 0.65rem;
+  color: #d8c6a1;
+  font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.wedding-schedule__heading {
+  margin: 0;
+  color: #fff3e3;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  text-shadow: 0 0 30px rgb(255 235 207 / 28%);
+}
+
+.wedding-schedule__pending {
+  margin: 2rem 0 0;
+  color: #d8c6a1;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.wedding-schedule__timeline {
+  --time-column: clamp(5rem, 17vw, 8rem);
+  --marker-column: 3.5rem;
+
+  position: relative;
+  width: min(100%, 46rem);
+  margin: clamp(2.5rem, 7vh, 4.5rem) auto 0;
+}
+
+.wedding-schedule__axis {
+  position: absolute;
+  top: 2.125rem;
+  bottom: 6.375rem;
+  left: var(--time-column);
+  display: flex;
+  width: var(--marker-column);
+  justify-content: center;
+}
+
+.wedding-schedule__line,
+.wedding-schedule__line-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.wedding-schedule__line {
+  background: rgb(201 171 114 / 28%);
+}
+
+.wedding-schedule__line-fill {
+  background: linear-gradient(to bottom, #f1dba8, #b99559);
+  box-shadow: 0 0 10px rgb(225 194 129 / 45%);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wedding-schedule__events {
+  position: relative;
+  display: grid;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 1rem 0;
+  list-style: none;
+  text-align: left;
+}
+
+.wedding-schedule__event {
+  display: grid;
+  min-height: 6.5rem;
+  grid-template-columns: var(--time-column) var(--marker-column) minmax(0, 1fr);
+  align-items: start;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(1rem);
+  transition:
+    opacity 700ms ease,
+    filter 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wedding-schedule__event.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.wedding-schedule__time {
+  padding-top: 0.45rem;
+  color: #f0dfbd;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: right;
+  text-shadow: 0 0 20px rgb(255 235 207 / 23%);
+}
+
+.wedding-schedule__marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  justify-self: center;
+  place-items: center;
+  border: 1px solid rgb(201 171 114 / 72%);
+  border-radius: 50%;
+  background: #190509;
+  color: #e0c58d;
+  box-shadow: 0 0 18px rgb(201 171 114 / 14%);
+}
+
+.wedding-schedule__marker svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.wedding-schedule__event-copy {
+  padding: 0.25rem 0 1rem 0.75rem;
+}
+
+.wedding-schedule__event-copy h3 {
+  margin: 0;
+  color: #fff1df;
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.wedding-schedule__event-copy p {
+  margin: 0.55rem 0 0;
+  color: rgb(255 241 223 / 70%);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 520px) {
+  .wedding-schedule__timeline {
+    --time-column: 4.5rem;
+    --marker-column: 2.75rem;
+  }
+
+  .wedding-schedule__axis {
+    top: 2rem;
+    bottom: 6rem;
+  }
+
+  .wedding-schedule__event {
+    min-height: 6rem;
+  }
+
+  .wedding-schedule__marker {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .wedding-schedule__event-copy {
+    padding-left: 0.45rem;
+  }
+
+  .wedding-schedule__time {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-schedule__eyebrow,
+  .wedding-schedule__heading,
+  .wedding-schedule__pending,
+  .wedding-schedule__event {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .wedding-schedule__line-fill {
+    transition: none;
+  }
+}

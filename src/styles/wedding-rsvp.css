@@ -1,0 +1,349 @@
+.wedding-rsvp {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(5rem, 11vh, 8rem) clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  background: #190509;
+  color: #fff1df;
+  text-align: center;
+}
+
+.wedding-rsvp::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 36%, rgb(148 87 69 / 19%), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgb(201 171 114 / 8%), transparent 55%);
+  content: '';
+}
+
+.wedding-rsvp__content {
+  width: min(100%, 42rem);
+}
+
+.wedding-rsvp__eyebrow,
+.wedding-rsvp__heading,
+.wedding-rsvp__ornament,
+.wedding-rsvp__intro,
+.wedding-rsvp__notice,
+.wedding-rsvp__form {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(1.25rem);
+  transition:
+    opacity 850ms ease,
+    filter 850ms ease,
+    transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wedding-rsvp.is-visible .wedding-rsvp__eyebrow,
+.wedding-rsvp.is-visible .wedding-rsvp__heading,
+.wedding-rsvp.is-visible .wedding-rsvp__ornament,
+.wedding-rsvp.is-visible .wedding-rsvp__intro,
+.wedding-rsvp.is-visible .wedding-rsvp__notice,
+.wedding-rsvp.is-visible .wedding-rsvp__form {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.wedding-rsvp.is-visible .wedding-rsvp__heading {
+  transition-delay: 100ms;
+}
+
+.wedding-rsvp.is-visible .wedding-rsvp__ornament {
+  transition-delay: 200ms;
+}
+
+.wedding-rsvp.is-visible .wedding-rsvp__intro,
+.wedding-rsvp.is-visible .wedding-rsvp__notice {
+  transition-delay: 300ms;
+}
+
+.wedding-rsvp.is-visible .wedding-rsvp__form {
+  transition-delay: 400ms;
+}
+
+.wedding-rsvp__eyebrow {
+  margin: 0 0 0.65rem;
+  color: #d8c6a1;
+  font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.wedding-rsvp__heading {
+  margin: 0;
+  color: #fff3e3;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(2.7rem, 7vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-shadow: 0 0 30px rgb(255 235 207 / 28%);
+}
+
+.wedding-rsvp__ornament {
+  display: block;
+  width: clamp(7rem, 24vw, 11rem);
+  height: 1px;
+  margin: 1.4rem auto;
+  background: linear-gradient(90deg, transparent, #c9ab72 28%, #f0dfbd 50%, #c9ab72 72%, transparent);
+}
+
+.wedding-rsvp__intro {
+  max-width: 34rem;
+  margin: 0 auto;
+  color: rgb(255 241 223 / 76%);
+  font-size: clamp(0.92rem, 2vw, 1.05rem);
+  line-height: 1.75;
+}
+
+.wedding-rsvp__notice {
+  margin: 1.5rem 0 0;
+  color: #e0c58d;
+  font-size: 0.9rem;
+}
+
+.wedding-rsvp__form {
+  display: grid;
+  gap: 1.35rem;
+  margin: 2rem auto 0;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid rgb(201 171 114 / 48%);
+  background: rgb(31 9 14 / 58%);
+  text-align: left;
+}
+
+.wedding-rsvp__field {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wedding-rsvp__field > label,
+.wedding-rsvp__field legend {
+  padding: 0;
+  color: #f0dfbd;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.wedding-rsvp__field input:not([type='radio']),
+.wedding-rsvp__field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgb(201 171 114 / 46%);
+  border-radius: 0;
+  outline: none;
+  background: rgb(25 5 9 / 48%);
+  color: #fff1df;
+  font: inherit;
+  font-size: 1rem;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.wedding-rsvp__field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.wedding-rsvp__field input::placeholder,
+.wedding-rsvp__field textarea::placeholder {
+  color: rgb(255 241 223 / 48%);
+}
+
+.wedding-rsvp__field input:focus,
+.wedding-rsvp__field textarea:focus {
+  border-color: #e0c58d;
+  background: rgb(25 5 9 / 76%);
+}
+
+.wedding-rsvp__field input:disabled {
+  opacity: 0.48;
+}
+
+.wedding-rsvp__field input[aria-invalid='true'],
+.wedding-rsvp__field textarea[aria-invalid='true'] {
+  border-color: #e7a59a;
+}
+
+.wedding-rsvp__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.wedding-rsvp__choice {
+  position: relative;
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgb(201 171 114 / 40%);
+  color: rgb(255 241 223 / 82%);
+  cursor: pointer;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.wedding-rsvp__choice.is-selected {
+  border-color: #e0c58d;
+  background: rgb(201 171 114 / 10%);
+  color: #fff1df;
+}
+
+.wedding-rsvp__choice input {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  accent-color: #c9ab72;
+}
+
+.wedding-rsvp__choice:focus-within {
+  outline: 2px solid #e0c58d;
+  outline-offset: 2px;
+}
+
+.wedding-rsvp__hint,
+.wedding-rsvp__field-error {
+  color: rgb(255 241 223 / 60%);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.wedding-rsvp__field-error,
+.wedding-rsvp__error {
+  color: #f0b8a8;
+}
+
+.wedding-rsvp__error {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.wedding-rsvp__honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wedding-rsvp__submit {
+  min-height: 3.25rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid #d5b978;
+  background: linear-gradient(120deg, #d9c28f, #b99559);
+  color: #190509;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.wedding-rsvp__submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.wedding-rsvp__submit:focus-visible {
+  outline: 2px solid #fff1df;
+  outline-offset: 4px;
+}
+
+.wedding-rsvp__submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.wedding-rsvp__success {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  margin: 2rem auto 0;
+  padding: clamp(2rem, 6vw, 3.5rem);
+  border: 1px solid rgb(201 171 114 / 55%);
+  color: #fff1df;
+  font-family: 'Marck Script', 'Segoe Script', 'Apple Chancery', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  animation: rsvp-success-appear 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.wedding-rsvp__success-mark {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid #c9ab72;
+  border-radius: 50%;
+  color: #e0c58d;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+}
+
+@keyframes rsvp-success-appear {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(1rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 520px) {
+  .wedding-rsvp__form {
+    gap: 1.15rem;
+    padding: 1.1rem;
+  }
+
+  .wedding-rsvp__choices {
+    grid-template-columns: 1fr;
+  }
+
+  .wedding-rsvp__choice {
+    min-height: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-rsvp__eyebrow,
+  .wedding-rsvp__heading,
+  .wedding-rsvp__ornament,
+  .wedding-rsvp__intro,
+  .wedding-rsvp__notice,
+  .wedding-rsvp__form {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .wedding-rsvp__success {
+    animation: none;
+  }
+}
